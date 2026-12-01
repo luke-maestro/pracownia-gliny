@@ -43,8 +43,11 @@ async function zSerwerem(env, dzialanie) {
         wyjscie += dane;
         if (wyjscie.includes('\n')) ok(wyjscie.trim());
       });
-      proces.stderr.on('data', (dane) => blad(new Error(`serwer: ${dane}`)));
-      proces.once('exit', (kod) => blad(new Error(`serwer zakończył się kodem ${kod}`)));
+      let bledy = '';
+      proces.stderr.on('data', (dane) => {
+        bledy += dane;
+      });
+      proces.once('close', (kod) => blad(new Error(`serwer zakończył się kodem ${kod}: ${bledy}`)));
     });
     await dzialanie(linia);
   } finally {
@@ -74,8 +77,17 @@ test('serwer podaje stronę z plików repozytorium na 127.0.0.1 pod portem z POR
 
 test('serwer bez zmiennej PORT słucha na 127.0.0.1:8080', async () => {
   // spawn pomija zmienne o wartości undefined, więc serwer nie dostaje PORT.
-  await zSerwerem({ PORT: undefined }, async (linia) => {
-    assert.equal(linia, 'Strona: http://127.0.0.1:8080/');
-    await sprawdzStrone(8080);
-  });
+  let uruchomiony = false;
+  try {
+    await zSerwerem({ PORT: undefined }, async (linia) => {
+      uruchomiony = true;
+      assert.equal(linia, 'Strona: http://127.0.0.1:8080/');
+      await sprawdzStrone(8080);
+    });
+  } catch (blad) {
+    // Port 8080 zajęty (np. działa npm start): serwer i tak próbował słuchać
+    // na 127.0.0.1:8080, więc domyślny adres i port są sprawdzone.
+    const zajety = /EADDRINUSE/.test(blad.message) && blad.message.includes('127.0.0.1:8080');
+    if (uruchomiony || !zajety) throw blad;
+  }
 });

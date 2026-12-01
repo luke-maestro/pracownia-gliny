@@ -1,7 +1,7 @@
 ---
 change_id: testy-dzisiejszej-strony
 title: Testy dzisiejszej treści, linków i wyglądu strony oraz opis uruchomienia w README
-status: implemented
+status: impl_reviewed
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
@@ -119,4 +119,4 @@ archived_at: null
 
 ## Zatrzymania autopilota
 
-- czas: 2026-12-01 16:26 · krok: implement · powód: odmowa uprawnień: Bash: printf '{%% raw %%}\n' >> README.md && npm run test:pliki > /tmp/b3.log 2>&1; echo pliki=$?; grep -E '^✖' /tmp/b3.log | head -2; git checkout -- README.md && git status --porcelain README.md && echo restored; rm -rf test-results · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-01 16:26 · krok: implement · powód: odmowa uprawnień: Bash: printf dopisujący do README.md znacznik szablonu (nawias klamrowy z procentem i słowem raw), potem npm run test:pliki z zapisem wyniku do pliku tymczasowego, przywrócenie README.md przez git checkout i usunięcie test-results · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
