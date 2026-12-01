@@ -109,6 +109,7 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 ## Zatrzymania autopilota
 
 - czas: 2026-12-01 16:02 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita ca6b0e84fe20. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /usr/local/lib/factory/docs/start-pr… · zrobiono: — · skutek: —
+- czas: 2026-12-01 16:09 · krok: lista · powód: lista końcowa czeka na sesję: zacommitowany context/foundation/start.md nie ma sekcji ## Lista końcowa. Pokaż człowiekowi listę końcową według sekcji „Lista końcowa” w /usr/local/lib/factory/docs/start-projektu.md, zapisz ją w nowej sekcji ## Lista końcowa na końcu context/foundation/start.md, zaco… · zrobiono: — · skutek: —
 
 ## Koszty kroków
 
