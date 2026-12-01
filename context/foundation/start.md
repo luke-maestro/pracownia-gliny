@@ -147,3 +147,8 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 - nic — S-01 nie potrzebuje kont ani kluczy, a prywatny podgląd odłożony; posiedzenie dostępów nie ma czego zbierać.
 
 Wiadomość do wklejenia: zrób S-01
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 0
