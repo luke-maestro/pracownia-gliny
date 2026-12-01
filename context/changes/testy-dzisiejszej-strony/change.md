@@ -120,6 +120,7 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-01 16:26 · krok: implement · powód: odmowa uprawnień: Bash: printf dopisujący do README.md znacznik szablonu (nawias klamrowy z procentem i słowem raw), potem npm run test:pliki z zapisem wyniku do pliku tymczasowego, przywrócenie README.md przez git checkout i usunięcie test-results · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-01 16:33 · krok: impl-review · powód: odmowa uprawnień: Bash: npm run test:pliki; echo "EXIT=$?"; npm ci && npm run test:pliki && npm run test:przegladarka && python3 /etc/claude-code/.claude/skills/impl-review/scripts/validate_change.py testy-dzisiejszej-strony --rules 6; echo "EXIT=$?"; Bash: D=context/changes/testy-dzisiejszej-stron… · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
 
 ## Decyzje triage
 
