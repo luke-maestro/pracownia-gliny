@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261201-1715
 title: Przejście na produkcję
-status: new
+status: preparing
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
