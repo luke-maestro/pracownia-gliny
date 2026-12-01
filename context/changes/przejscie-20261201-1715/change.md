@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261201-1715
 title: Przejście na produkcję
-status: implemented
+status: impl_reviewed
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
@@ -94,6 +94,11 @@ archived_at: null
 - F2 — Sprzątanie `przejscie-dane` różni się od tekstu scenariusza (OBSERVATION, Phase 2 — #### 3. Starter kroku 2; Phase 3 — `## Dane`): AUTO-SKIP (styl): To tylko opis: walidator wyniku nie porównuje pola `sprzatanie` z tekstem scenariusza, a plan już wyjaśnia w `powod`, że aplikacja nie ma danych testowych do przywrócenia.
 - F3 — Zadanie `build` w `strona.yml` dostaje domyślne uprawnienia tokenu repozytorium (OBSERVATION, Phase 1 — #### 1. Workflow GitHub Pages): AUTO-FIX (bezpieczeństwo B): Zabezpieczyłem uprawnienia tokenu w zadaniu `build` pliku `strona.yml`, stosując jawne `permissions: contents: read` na poziomie workflow według GitHub Docs („Controlling permissions for GITHUB_TOKEN”), przy czym zadanie `deploy` zostaje ze swoimi uprawnieniami, a zmiana mieści się w zgodzie na plik `.github/workflows/strona.yml` z `## Zgody`. · commit 23aff7b
 - F4 — Polecenie 2.4 złapie słowo „timeoutów” w komentarzu startera (OBSERVATION, Phase 2 — Success Criteria 2.4): AUTO-SKIP (przypadek szczególny): Kryterium 2.4 zawiedzie tylko wtedy, gdy implementujący sam wpisze słowo „timeout” w komentarzu. Tego przypadku nie ma w scenariuszu ani w kryteriach. Zmiana nie ma „Chroni przed”, więc przyjąłem model „przypadkowy błąd agenta, nie celowe obejście”, a taki błąd od razu pokaże niezaliczone polecenie kryterium.
+
+### context/changes/przejscie-20261201-1715/reviews/impl-review.md
+
+- F1 — Startery po publikacji nie zapisują pola `odpowiedz` (OBSERVATION, sprawdzenia/wspolne.mjs:57-85): AUTO-SKIP (przypadek szczególny): Pole `odpowiedz` jest w autopilocie opcjonalne (`cause_kind` bez niego daje przyczynę w kodzie, jak przed wprowadzeniem pola), a jego brak zmienia coś tylko wtedy, gdy po publikacji GitHub Pages odpowie 429/5xx albo zabraknie połączenia; tego nie ma w scenariuszu, w kryteriach ani w „Chroni przed” (zmiana nie ma modelu zagrożenia, więc przyjąłem „przypadkowy błąd agenta, nie celowe obejście”), a przy zwykłym działaniu strony starter daje poprawny wynik.
+- F2 — Krok checkout w `strona.yml` zostawia token na maszynie zadania (OBSERVATION, context/changes/przejscie-20261201-1715/chronione/.github/workflows/strona.yml:19): AUTO-FIX (bezpieczeństwo B): Zabezpieczyłem token repozytorium w zadaniu `build` pliku `strona.yml`, stosując `with: persist-credentials: false` w kroku checkout według README actions/checkout (input `persist-credentials`) i GitHub Docs „Security hardening for GitHub Actions”; zmiana mieści się w zgodzie na plik `.github/workflows/strona.yml` z `## Zgody` i nie zmienia pól `## Wdrożenie`. · commit fd384c4
 
 ## Zatrzymania autopilota
 
