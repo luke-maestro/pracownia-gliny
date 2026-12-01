@@ -1,7 +1,7 @@
 ---
 change_id: zajecia-dla-dzieci-i-karnet
 title: Piątkowe zajęcia dla dzieci i karnet na stronie
-status: implemented
+status: impl_reviewed
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
@@ -90,3 +90,10 @@ archived_at: null
 
 - czas: 2026-12-01 16:43 · krok: start · powód: polecenie python3 /usr/local/lib/factory/skills/intent/scripts/check_intent.py context/changes/zajecia-dla-dzieci-i-karnet/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/zajecia-dla-dzieci-i-karnet/research.md zakończyło się kodem 1… · zrobiono: — · skutek: —
 - czas: 2026-12-01 16:47 · krok: implement · powód: odmowa uprawnień: Bash: sed -i -e '/Piątek/d' -e '/Karnet na 4/d' -e 's/dla dorosłych i dzieci w/dla dorosłych w/' index.html && npm run test:przegladarka -- --grep "krok [12]:" > /tmp/br.txt 2>&1; echo exit=$?; grep -E "passed|failed|✘" /tmp/br.txt | head; git checkout -- index.html && git diff --… · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### context/changes/zajecia-dla-dzieci-i-karnet/reviews/impl-review.md
+
+- F1 — Streszczenie przejęcia opisuje stary podtytuł i trzy zajęcia (OBSERVATION, context/foundation/streszczenie.md:7-8): AUTO-SKIP (styl): Nieaktualny opis w streszczeniu przejęcia (stary podtytuł i trzy zajęcia) to tylko tekst dokumentu spoza zakresu planu; nie zmienia tego, co pokazuje strona, nie łamie żadnego kryterium C1–C6, nie wynika z zagrożenia z „Chroni przed” (change.md go nie opisuje, więc przyjęto „przypadkowy błąd agenta, nie celowe obejście”) i nie dotyczy kodu dodanego przez zmianę.
+- F2 — Nieaktualne wpisy FR-002 i podtytułu w PRD (OBSERVATION, context/foundation/prd.md:54, :61): AUTO-SKIP (styl): Linie prd.md:54 i prd.md:61 to nieaktualny opis wymagań sprzed tego zakresu (zmiana dopisała obok tylko `[modified] FR-001`); kroki 1 i 2 PRD, z których biorą się testy, są poprawne, więc kryteria C1–C6 przechodzą, a uwaga nie dotyczy bezpieczeństwa ani zwykłego używania strony.
