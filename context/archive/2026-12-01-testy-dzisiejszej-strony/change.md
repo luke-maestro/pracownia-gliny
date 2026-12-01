@@ -1,10 +1,10 @@
 ---
 change_id: testy-dzisiejszej-strony
 title: Testy dzisiejszej treści, linków i wyglądu strony oraz opis uruchomienia w README
-status: impl_reviewed
+status: archived
 created: 2026-12-01
 updated: 2026-12-01
-archived_at: null
+archived_at: 2026-12-01T16:34:41Z
 ---
 
 ## Notes

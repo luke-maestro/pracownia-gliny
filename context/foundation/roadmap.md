@@ -17,7 +17,7 @@ prd_version: 1
 
 | ID   | Change ID                | Outcome (user can …)                                                                                                   | Prerequisites                                                                                         | PRD refs                                         | Status |
 | ---- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------ |
-| S-01 | testy-dzisiejszej-strony | właściciel może zmieniać stronę, wiedząc, że testy sprawdzą dzisiejszą treść, linki i wygląd na telefonie i komputerze przed publikacją | przed wysyłką na gałąź main: pliki Factory bez znaczników szablonu Jekylla, publikacja po wysyłce sprawdzona (D-001) | US-01, FR-001, FR-002, FR-003, FR-004, FR-005 | ready  |
+| S-01 | testy-dzisiejszej-strony | właściciel może zmieniać stronę, wiedząc, że testy sprawdzą dzisiejszą treść, linki i wygląd na telefonie i komputerze przed publikacją | przed wysyłką na gałąź main: pliki Factory bez znaczników szablonu Jekylla, publikacja po wysyłce sprawdzona (D-001) | US-01, FR-001, FR-002, FR-003, FR-004, FR-005 | done |
 | S-02 | zajecia-dla-dzieci-i-karnet | odwiedzający widzi w tabeli piątkowe zajęcia dla dzieci (16:00–17:30, 80 zł) i informację o karnecie na 4 zajęcia za 400 zł | S-01 | FR-002 | ready |
 
 ## Foundations
@@ -45,7 +45,7 @@ Brak. Szkielet przejęcia już jest (Node 26.14.0 w `mise.toml`, obraz przegląd
   - Jak testy uruchamiane z Node w `mise.toml` łączą się z przeglądarką w kontenerze bez roota i jak ten kontener widzi stronę podaną z plików repozytorium? — Owner: team. Block: no.
   - Czy sprawdzenie kroku 5 (nagłówek sekcji w widocznej części ekranu) rozróżnia coś na ekranie komputera, gdzie krótka strona może mieścić obie sekcje bez przewijania? — Owner: team. Block: no.
 - **Risk:** pierwszy, bo bez testów każda zmiana treści (np. piątkowe zajęcia dla dzieci) trafia na publiczną stronę bez sprawdzenia; ryzyko: test wyglądu zależny od czcionki systemu albo od kontenera przeglądarki; kawałek kończy PRD przejęcia.
-- **Status:** ready
+- **Status:** done
 
 
 ### S-02: Piątkowe zajęcia dla dzieci i karnet
@@ -66,4 +66,4 @@ Brak. Szkielet przejęcia już jest (Node 26.14.0 w `mise.toml`, obraz przegląd
 
 ## Done
 
-(Empty on first generation; `/archive` appends entries.)
+- **S-01: właściciel może zmieniać stronę pracowni, wiedząc, że jedno polecenie testów sprawdza przed publikacją nagłówek, tabelę trzech zajęć z cenami, kontakt, adres, linki `#zajecia` i `#kontakt`, język, brak formularzy i wygląd na ekranie telefonu (375 px) i komputera (1280 px); każdy może uruchomić stronę i testy według README.md.** — Archived 2026-12-01 → `context/archive/2026-12-01-testy-dzisiejszej-strony/`. Lesson: —.
