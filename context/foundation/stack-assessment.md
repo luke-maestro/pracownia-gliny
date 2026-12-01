@@ -50,7 +50,7 @@ Te wpisy zostają tutaj; krok oceny nie zmienia `CLAUDE.md`.
 ## Publikacja na GitHub Pages
 
 - GitHub Pages publikuje gałąź `main` ustawieniem repozytorium, bez pliku workflow; każde wysłanie na `main` to publikacja pod https://luke-maestro.github.io/pracownia-gliny/.
-- Repozytorium nie ma `.nojekyll`, więc Pages przetwarza je Jekyllem: pliki `.md` bez nagłówka YAML mogą stać się publicznymi stronami, a znaczniki `{{ … }}` albo `{% … %}` w dowolnym pliku `.md` mogą przerwać publikację. Nie wpisuj tych znaczników do plików `.md` (także w `context/`), dopóki D-001 w `context/foundation/limitations.md` jest otwarte.
+- Repozytorium nie ma `.nojekyll`, więc Pages przetwarza je Jekyllem: pliki `.md` bez nagłówka YAML mogą stać się publicznymi stronami, a znaczniki szablonu Jekylla (podwójny nawias klamrowy albo nawias klamrowy z procentem) w dowolnym pliku `.md` mogą przerwać publikację. Nie wpisuj tych znaczników do plików `.md` (także w `context/`), dopóki D-001 w `context/foundation/limitations.md` jest otwarte.
 - Dokumentacja: https://docs.github.com/pages (publikacja z gałęzi, Jekyll i `.nojekyll`).
 ```
 
