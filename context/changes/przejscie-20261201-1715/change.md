@@ -103,3 +103,4 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-01 17:38 · krok: implement · powód: odmowa uprawnień: Bash: (npm ci && npm run test:pliki) > /tmp/p2-verify.log 2>&1; echo "EXIT $?"; tail -15 /tmp/p2-verify.log; Bash: npm ci && npm run test:pliki · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-01 17:44 · krok: impl-review · powód: odmowa uprawnień: Bash: cat -n sprawdzenia/wspolne.mjs && cat -n context/changes/przejscie-20261201-1715/chronione/.github/workflows/strona.yml && git diff --stat 62efbcb^ HEAD && sed -n '/## Ścieżki/,/^## [^Ś]/p' /usr/local/lib/factory/docs/zgoda-czlowieka.md | head -40; Bash: npm run test:przegla… · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
