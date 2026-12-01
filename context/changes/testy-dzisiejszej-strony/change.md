@@ -120,3 +120,13 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-01 16:26 · krok: implement · powód: odmowa uprawnień: Bash: printf dopisujący do README.md znacznik szablonu (nawias klamrowy z procentem i słowem raw), potem npm run test:pliki z zapisem wyniku do pliku tymczasowego, przywrócenie README.md przez git checkout i usunięcie test-results · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### context/changes/testy-dzisiejszej-strony/reviews/impl-review.md
+
+- F1 — Znacznik szablonu Jekylla w change.md łamie C1 i polecenie z ## Verify (CRITICAL, context/changes/testy-dzisiejszej-strony/change.md:122): AUTO-FIX (normalne używanie): Linia 122 w change.md zawiera nawias klamrowy z procentem, więc `npm ci && npm run test:pliki` z ## Verify jest czerwone na HEAD, C1, C5 i C10 są niespełnione, a po scaleniu GitHub Pages przerwałby publikację (D-001). Poprawka zmienia tylko wpis w „## Zatrzymania autopilota”, a nie intencję ani kryteria, więc nie trafia na żadną bramkę. · commit 77655a1
+- F2 — Test portu domyślnego nie przechodzi, gdy działa `npm start` (WARNING, testy/pliki/pliki.test.mjs:76-81): AUTO-FIX (normalne używanie): README każe właścicielowi uruchomić `npm start` na porcie 8080 i testy. Gdy strona działa, a to zwykła ścieżka ze scenariusza „każdy uruchamia stronę i testy u siebie według README.md”, test portu domyślnego kończy się błędem EADDRINUSE, a ## Verify jest czerwone, choć strona i serwer działają. Poprawka dotyczy tylko pliku testu i zostawia sprawdzenie domyślnego portu 8080 z C5 i planu. · commit 77655a1
+- F3 — Nieaktualny opis dawnego polecenia ## Verify w dokumentach foundation (OBSERVATION, context/foundation/start.md:136, context/foundation/health-check.md:56): AUTO-SKIP (styl): Chodzi tylko o nieaktualny opis dawnego polecenia w dokumentach foundation (start.md, health-check.md). Nie psuje żadnego kryterium ani działania i nie dotyczy plików tej zmiany.
+- F4 — Krok 8 nie sprawdza linku logowania bez pól (OBSERVATION, testy/przegladarka/strona.spec.mjs:97-103): AUTO-SKIP (przypadek szczególny): Strona nie ma dziś żadnego linku do logowania. Link „Zaloguj” dodany w przyszłości to przypadek wymyślony. Zmiana nie ma modelu zagrożenia, więc przyjmuję „przypadkowy błąd agenta, nie celowe obejście”, a w „Chroni przed” takiego przypadku nie ma. Sprawdzenie PRD wymienia tylko formularze i pola.
+- F5 — Pusta zmienna PORT uruchamia serwer na losowym porcie (OBSERVATION, serwer.mjs:10): AUTO-SKIP (przypadek szczególny): Pusta zmienna `PORT=` to przypadek hipotetyczny, którego nie ma w scenariuszu ani w kryteriach. Serwer i tak słucha tylko na 127.0.0.1, więc nie ma tu sprawy bezpieczeństwa.
