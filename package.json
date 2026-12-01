@@ -1,0 +1,15 @@
+{
+  "name": "pracownia-gliny",
+  "private": true,
+  "description": "Strona pracowni ceramiki: zajęcia, ceny i kontakt.",
+  "type": "module",
+  "scripts": {
+    "start": "node serwer.mjs",
+    "test:pliki": "node --test testy/pliki/",
+    "test:przegladarka": "docker run --rm --network none --init -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.0-noble@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d npx --no-install playwright test",
+    "test": "npm run test:pliki && npm run test:przegladarka"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}
