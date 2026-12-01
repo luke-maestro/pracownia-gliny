@@ -32,8 +32,8 @@ See context/foundation/shape-notes.md, section ## Success Criteria.
 
 Strona ma ekrany oglądane w przeglądarce; odwiedzający otwierają ją z telefonu albo z komputera. Każdy krok Factory sprawdza sama przed scaleniem każdego kawałka testem w przeglądarce na stronie podanej z plików repozytorium, na ekranie telefonu (szerokość 375 pikseli) i na ekranie komputera (szerokość 1280 pikseli). Strona nie korzysta z żadnej usługi z zewnątrz, więc żaden krok nie ma sprawdzenia na żywo ani wyjątku. Kroki opisują to, co strona pokazuje dziś.
 
-1. Po otwarciu strony widać nagłówek „Pracownia Gliny” z podtytułem „Zajęcia z ceramiki dla dorosłych w małych grupach.”, a karta przeglądarki ma tytuł „Pracownia Gliny — zajęcia z ceramiki” (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje nagłówek, podtytuł i tytuł strony.
-2. Sekcja „Zajęcia” pokazuje tabelę z kolumnami Dzień, Godzina, Zajęcia, Cena i dokładnie trzema wierszami: Wtorek, 18:00–20:00, Koło garncarskie — początkujący, 120 zł; Czwartek, 18:00–20:00, Lepienie ręczne, 100 zł; Sobota, 10:00–13:00, Szkliwienie i wypał, 150 zł (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje nagłówki kolumn i każdą komórkę tabeli i porównuje je z tą listą.
+1. Po otwarciu strony widać nagłówek „Pracownia Gliny” z podtytułem „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.”, a karta przeglądarki ma tytuł „Pracownia Gliny — zajęcia z ceramiki” (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje nagłówek, podtytuł i tytuł strony.
+2. Sekcja „Zajęcia” pokazuje tabelę z kolumnami Dzień, Godzina, Zajęcia, Cena i dokładnie czterema wierszami: Wtorek, 18:00–20:00, Koło garncarskie — początkujący, 120 zł; Czwartek, 18:00–20:00, Lepienie ręczne, 100 zł; Piątek, 16:00–17:30, Zajęcia dla dzieci, 80 zł; Sobota, 10:00–13:00, Szkliwienie i wypał, 150 zł, a pod tabelą zdanie „Karnet na 4 zajęcia: 400 zł.” (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje nagłówki kolumn, każdą komórkę tabeli i zdanie o karnecie i porównuje je z tą listą.
 3. Sekcja „Kontakt” pokazuje zapisy telefoniczne pod numerem 600 100 200, od poniedziałku do piątku, 10:00–16:00 (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje tekst sekcji „Kontakt”.
 4. Sekcja „Kontakt” pokazuje adres „ul. Przykładowa 5, Kraków”, a stopka strony pokazuje „© Pracownia Gliny” (tak/nie). Sprawdzenie: test w przeglądarce na ekranie telefonu i na ekranie komputera odczytuje adres i stopkę.
 5. Adres strony z dopiskiem „#zajecia” pokazuje sekcję „Zajęcia”, a z dopiskiem „#kontakt” sekcję „Kontakt”, tak jak linki, które ktoś już udostępnił (tak/nie). Sprawdzenie: test w przeglądarce otwiera stronę z każdym dopiskiem i sprawdza, że nagłówek właściwej sekcji jest w widocznej części ekranu.
@@ -50,6 +50,7 @@ See context/foundation/shape-notes.md, section ## User Stories.
 See context/foundation/shape-notes.md, section ## Functional Requirements (FR-001…FR-005, wszystkie oznaczone jako zachowane).
 
 - [preserved] FR-001: nazwa pracowni i krótki opis oferty w nagłówku strony.
+- [modified] FR-001 (pozycja S-02 roadmapy): było — podtytuł „Zajęcia z ceramiki dla dorosłych w małych grupach.”; będzie — „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.”, bo strona pokazuje też zajęcia dla dzieci.
 - [preserved] FR-002: tabela zajęć z dniem, godziną, nazwą zajęć i ceną (trzy zajęcia).
 - [preserved] FR-003: numer telefonu i godziny zapisów.
 - [preserved] FR-004: adres pracowni.
@@ -65,7 +66,7 @@ See context/foundation/shape-notes.md, section ## Functional Requirements (FR-00
 Zachowanie, którego przejęcie nie może zepsuć:
 
 - Publiczny adres https://luke-maestro.github.io/pracownia-gliny/ działa przez całe przejęcie i po nim pokazuje tę samą stronę co przed nim.
-- Treść strony zostaje bez zmian: nagłówek z podtytułem, tabela trzech zajęć z godzinami i cenami, zapisy telefoniczne pn–pt 10:00–16:00, adres w Krakowie, stopka.
+- Treść strony zostaje bez zmian poza zmianami zaakceptowanymi przez właściciela w kolejnych pozycjach roadmapy (S-02: podtytuł, piątkowe zajęcia dla dzieci i karnet): nagłówek z podtytułem, tabela zajęć z godzinami i cenami, zapisy telefoniczne pn–pt 10:00–16:00, adres w Krakowie, stopka.
 - Wygląd strony zostaje bez zmian: kolory, układ, szerokość kolumny z treścią, czytelność na telefonie.
 - Adresy sekcji „#zajecia” i „#kontakt” działają dalej.
 - Strona pozostaje w języku polskim, tylko do odczytu: bez zbierania danych osobowych, bez formularzy i bez logowania.
