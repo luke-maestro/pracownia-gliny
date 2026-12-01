@@ -1,7 +1,7 @@
 ---
 change_id: zajecia-dla-dzieci-i-karnet
 title: Piątkowe zajęcia dla dzieci i karnet na stronie
-status: new
+status: planned
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
