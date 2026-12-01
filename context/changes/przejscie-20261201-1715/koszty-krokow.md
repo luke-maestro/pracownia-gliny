@@ -3,3 +3,4 @@
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | research | 01a5057d-fadf-44b9-8826-aee5f7a258c4 | 2026-12-01T17:17:29+00:00 | 114 | claude-opus-5-5 | 32 | 11595 | 728232 | 58302 | 67758 | 0.8441 | 103 | 10 | 0 | 0 | 0 | 20648 | 16 | 0 | medium |
+| plan | d8f50f82-9ac1-483d-8921-eb3943d21489 | 2026-12-01T17:19:30+00:00 | 279 | claude-opus-5-5 | 56 | 31159 | 1773473 | 119553 | 104981 | 1.8624 | 263 | 68 | 0 | 0 | 0 | 28384 | 27 | 1 | high |
