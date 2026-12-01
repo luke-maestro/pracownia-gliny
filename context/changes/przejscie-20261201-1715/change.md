@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261201-1715
 title: Przejście na produkcję
-status: planned
+status: plan_reviewed
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
@@ -85,3 +85,12 @@ archived_at: null
 
 - czas: 2026-12-01 17:17 · kto: człowiek · zgoda: plik .github/workflows/strona.yml · czego dotyczy: publikacja strony na GitHub Pages tylko po wysłaniu main (przejscie-20261201-1715) · odpowiedź: „Tak, zgadzam się na publikację przez Factory”
 - czas: 2026-12-01 17:17 · kto: człowiek · zgoda: upublicznienie · czego dotyczy: publiczny adres https://luke-maestro.github.io/pracownia-gliny/ (przejscie-20261201-1715) · odpowiedź: „Tak, zgadzam się na publikację przez Factory”
+
+## Decyzje triage
+
+### context/changes/przejscie-20261201-1715/reviews/plan-review.md
+
+- F1 — Starter `przejscie-odlozone` liczy otwarte wpisy inaczej niż bramka autopilota (WARNING, Phase 2 — #### 4. Starter kroku 4): AUTO-FIX (normalne używanie): Starter liczy jako otwarty także wpis ze statusem `nieaktualne`, a to inny stan końcowy niż w kroku 4 scenariusza („obowiązującego wpisu”, `change.md:34`). Zamknięcie wpisu z `- Termin: przed produkcją` przez zmianę jego statusu to zwykła praca z rejestrem, więc sprawdzenie odmówiłoby wtedy przejścia, choć bramka autopilota je przepuszcza. · commit 23aff7b
+- F2 — Sprzątanie `przejscie-dane` różni się od tekstu scenariusza (OBSERVATION, Phase 2 — #### 3. Starter kroku 2; Phase 3 — `## Dane`): AUTO-SKIP (styl): To tylko opis: walidator wyniku nie porównuje pola `sprzatanie` z tekstem scenariusza, a plan już wyjaśnia w `powod`, że aplikacja nie ma danych testowych do przywrócenia.
+- F3 — Zadanie `build` w `strona.yml` dostaje domyślne uprawnienia tokenu repozytorium (OBSERVATION, Phase 1 — #### 1. Workflow GitHub Pages): AUTO-FIX (bezpieczeństwo B): Zabezpieczyłem uprawnienia tokenu w zadaniu `build` pliku `strona.yml`, stosując jawne `permissions: contents: read` na poziomie workflow według GitHub Docs („Controlling permissions for GITHUB_TOKEN”), przy czym zadanie `deploy` zostaje ze swoimi uprawnieniami, a zmiana mieści się w zgodzie na plik `.github/workflows/strona.yml` z `## Zgody`. · commit 23aff7b
+- F4 — Polecenie 2.4 złapie słowo „timeoutów” w komentarzu startera (OBSERVATION, Phase 2 — Success Criteria 2.4): AUTO-SKIP (przypadek szczególny): Kryterium 2.4 zawiedzie tylko wtedy, gdy implementujący sam wpisze słowo „timeout” w komentarzu. Tego przypadku nie ma w scenariuszu ani w kryteriach. Zmiana nie ma „Chroni przed”, więc przyjąłem model „przypadkowy błąd agenta, nie celowe obejście”, a taki błąd od razu pokaże niezaliczone polecenie kryterium.
