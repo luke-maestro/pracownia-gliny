@@ -129,3 +129,21 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 ## Przystosowanie
 
 - nie do przystosowania: integracja · usługa luke-maestro publikuje z repo, a Factory nie ma sposobu, żeby sprawdzić, że jej publikacja gałęzi jest wyłączona
+
+## Lista końcowa
+
+- Technologia: strona z samego HTML i CSS, bez programu, zależności i kroku budowania; publikuje ją GitHub Pages z gałęzi main (ocena: gotowa z uzupełnieniami w opisie układu).
+- Stan projektu: strona działa pod publicznym adresem; testów jeszcze nie ma. Polecenie sprawdzające kończy się dziś komunikatem „Projekt nie ma jeszcze testów; dodaje je pierwszy kawałek roadmapy.” (kod 1) — to zapowiedź, nie błąd.
+- Roadmapa: jeden kawałek, S-01 testy-dzisiejszej-strony (testy treści, linków i wyglądu na telefonie i komputerze, skrypt testów, opis uruchomienia w README.md); polecany pierwszy kawałek: S-01.
+- Rozstrzygnięte przez agenta: 21 pytań technicznych z sekcji ## Pytania do człowieka (m.in. urządzenia testów: telefon 375 px i komputer 1280 px; wygląd sprawdzany po stałych cechach, nie porównaniem obrazków; przeglądarka testów Chromium; bez pliku .nojekyll w starcie).
+- Kod: https://github.com/luke-maestro/pracownia-gliny, gałąź main (bez pull requestu).
+- Publikacja po wysyłce startu: przebieg publikacji commita cd8688b nie udał się, bo dwa opisy Factory zawierały znaczniki szablonu Jekylla; strona pod publicznym adresem została w poprzedniej wersji (odpowiada, treść bez zmian). Sesja usunęła znaczniki z opisów (commit fix(start)); publikacja rusza ponownie z wysyłką tej listy.
+- Podgląd: brak, bo przejęcie bez przystosowania: sposób publikacji zostaje taki jak dziś, więc nie ma wersji próbnej do pokazania, a prywatnej sieci do podglądu nie zakładamy teraz (rekomendacja przyjęta w zgodzie przejęcia).
+- Czego nie będzie: wersji próbnej strony ani podglądu przed publikacją i sprawdzania przez Factory, czy publikacja się udała — każda scalona zmiana trafia na stronę od razu, tak jak dziś (nie do przystosowania: integracja).
+- Prośba z wiadomości przejęcia: dodać na stronie piątkowe zajęcia dla dzieci, 16:00–17:30, 80 zł, i informację o karnecie na 4 zajęcia za 400 zł.
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+
+- nic — S-01 nie potrzebuje kont ani kluczy, a prywatny podgląd odłożony; posiedzenie dostępów nie ma czego zbierać.
+
+Wiadomość do wklejenia: zrób S-01
