@@ -18,8 +18,17 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 - rodzaj: inne · krok: technologia · pytanie: Czy publikacja przez GitHub Pages z gałęzi main bez pliku workflow w repo to wdrożenie projektu? · rekomendacja: tak; publiczny adres https://luke-maestro.github.io/pracownia-gliny/ jest na koncie właściciela repozytorium z origin (luke-maestro), odpowiada kodem 200 z serwera GitHub i pokazuje treść równą index.html z main, więc linia wdrożenia opisuje tę usługę, a pliki wdrożenia zostają bez zmian · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: Jak ocenić bramki technologii dla strony z samego HTML i CSS? · rekomendacja: bramka typów nie dotyczy (brak kodu programu), konwencje częściowo (brak frameworku i opisu układu, kompensacja w stack-assessment.md), popularność i dokumentacja przechodzą; werdykt ready-with-compensation · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: Czy dodać plik .nojekyll, żeby GitHub Pages nie przetwarzał plików Factory Jekyllem? · rekomendacja: nie w tym kroku, bo przed zgodą przejęcia krok tylko czyta; sprawa zapisana jako D-001 w context/foundation/limitations.md z powrotem przed pierwszą wysyłką plików Factory na main · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: przygotowanie-posiedzenia · pytanie: Które decyzje PRD i oceny technologii nie mają podstawy w opisie właściciela ani w shape-notes.md? · rekomendacja: tylko założenie liczby odwiedzających (target_scale medium, do około 100 osób), bo właściciel jej nie podał, a repozytorium jej nie pokazuje; urządzenia testów wynikają z notatek (telefon albo komputer), publikacja ze sprawdzenia publicznego adresu, wersja Node i odłożenie D-001 z zasad Factory · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: przygotowanie-posiedzenia · pytanie: Jakim narzędziem, w jakim obrazie kontenera i jakim programem kontenerów Factory uruchomi testy w przeglądarce przejętej strony, skoro przejęcie nie ma context/foundation/tech-stack.md? · rekomendacja: Playwright 1.65.0 na Node z mise.toml, w obrazie mcr.microsoft.com/playwright:v1.65.0-noble (ten sam skrót sha256 co w narzędziach Factory, 3,63 GB, już na komputerze), w Dockerze 29.10.1 bez roota; bez punktu w ## Do decyzji na posiedzeniu, bo działa bez roota, a testy to rzecz, którą Factory zawsze dokłada do repo · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: przygotowanie-posiedzenia · pytanie: Co rekomendować w punkcie o prywatnym podglądzie, skoro na komputerze nie ma Tailscale, a przejęcie z linią nie do przystosowania (integracja) idzie tylko bez przystosowania, czyli bez linii danych testowych i bez podglądu? · rekomendacja: punkt zostaje w ## Do decyzji na posiedzeniu, bo wynik jest niespełnione, z rekomendacją nie zakładać teraz sieci; brak podglądu zapisany jako D-002 w context/foundation/limitations.md · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: przygotowanie-posiedzenia · pytanie: Ile kosztują minuty CI przed scaleniem każdego kawałka przejętej strony? · rekomendacja: 0 zł; przejęcie nie dostaje CI gałęzi, testy biegną na komputerze Factory przed scaleniem, a standardowe minuty GitHub Actions w publicznym repozytorium są darmowe (docs.github.com, About billing for GitHub Actions, odczyt 2026-12-01) · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
+
+- Liczba odwiedzających strony przyjęta jako „do około 100 osób” (średnia skala) · context/foundation/prd.md, frontmatter target_scale i ## Open Questions, punkt 1 · bez podstawy: właściciel nie podał, ile osób odwiedza stronę, a repozytorium tego nie pokazuje
+  - Opis: Factory przyjęła, że stronę pracowni odwiedza niewiele osób, jak stronę małej pracowni w Krakowie, i dlatego zostawia stronę tam, gdzie jest dziś, bez żadnej zmiany dla odwiedzających; gdyby kiedyś strona miała przyjmować zapisy na zajęcia albo płatności, ta liczba wróci jako pytanie.
+  - Rekomendacja: zostawić to założenie; przejęcie niczego od niego nie uzależnia.
+  - Pytanie: Czy przyjąć, że stronę odwiedza niewiele osób, a miejsce publikacji zostaje takie jak dziś? Odpowiedź do wklejenia: „Tak, zostaje jak dziś.”
 
 ## Wymagania komputera
 
@@ -38,9 +47,33 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 
 ## Sprawdzalność scenariusza
 
+- krok 1 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: nagłówek, podtytuł i tytuł karty to tekst widoczny w przeglądarce, a PRD nazywa oba urządzenia
+- krok 2 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: tabela zajęć to tekst widoczny na ekranie, a test porównuje każdą komórkę z listą z PRD
+- krok 3 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: numer i godziny zapisów to tekst sekcji „Kontakt” widoczny na ekranie
+- krok 4 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: adres i stopka to tekst widoczny na ekranie
+- krok 5 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: przejście do sekcji po dopisku #zajecia i #kontakt widać tylko w przeglądarce (położenie nagłówka sekcji w widocznej części ekranu)
+- krok 6 · test w przeglądarce na ekranie telefonu (375 px) · dlaczego: przewijanie w bok i szerokość tabeli zależą od szerokości ekranu telefonu, który PRD nazywa dla tego kroku
+- krok 7 · test w przeglądarce na ekranie komputera (1280 px) · dlaczego: kolory i wyśrodkowana kolumna do 760 px to wygląd odczytywany z przeglądarki, a PRD nazywa dla tego kroku ekran komputera
+- krok 8 · test w przeglądarce na ekranie telefonu (375 px) i komputera (1280 px) · dlaczego: język strony i brak pól do wpisania danych test odczytuje ze strony otwartej w przeglądarce
+
+## Ścieżki na żywo
+
+- brak
+
 ## Sprawdzenia przed posiedzeniem
 
+- prywatny podgląd: command -v tailscale → brak programu, więc tailscale status --json (BackendState, Self.DNSName, CertDomains) i tailscale debug prefs (OperatorUser) nie dają wyniku; id -un → factory · wynik: niespełnione
+- zapora: ufw status → „ERROR: You need to be root to run this script”; /etc/ufw/ufw.conf → linia ENABLED=yes; /etc/default/ufw → linia DEFAULT_INPUT_POLICY="DROP" · wynik: spełnione
+- próba: brak
+- testy w przeglądarce: Playwright 1.65.0 (biblioteka testów na Node 26.14.0 z mise.toml), obraz kontenera mcr.microsoft.com/playwright:v1.65.0-noble@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d (3,63 GB na dysku, już jest na komputerze), program kontenerów Docker 29.10.1 bez roota · jak sprawdzone: docker info → serwer 29.10.1 z opcją bezpieczeństwa rootless, odpowiada kontu factory; docker image ls --digests → obraz mcr.microsoft.com/playwright z tym skrótem sha256, 3.63GB; niczego nie pobrano ani nie zainstalowano · wynik: spełnione
+
 ## Do decyzji na posiedzeniu
+
+- Possible access to your sensitive data — Jak będziesz oglądać stronę w trakcie budowy
+  Factory może mieć dostęp do Twoich danych na Twoich urządzeniach przez czas budowy, gdy są w jednej sieci z komputerem Factory.
+  - Opis: Komputer, na którym Factory buduje, nie ma dziś prywatnej sieci, przez którą oglądałbyś nową wersję strony pracowni (np. tabelę zajęć z nowym wierszem) na swoim telefonie, zanim zobaczą ją odwiedzający. Factory może zaproponować taką sieć w darmowym planie usługi Tailscale: podgląd widać tylko na Twoich urządzeniach, pod adresem innym niż adres strony. Posiedzenie dostępów poprowadziłoby Cię przez kroki: zakładasz konto w tej usłudze; dajesz Maestro klucz do jej panelu, ważny 1 dzień; wklejasz przez Maestro jako administrator jedno polecenie, które instaluje i loguje komputer Factory z kontem „factory” jako operatorem; logujesz w tej samej sieci swój telefon i komputer. Włączenie bezpiecznych adresów, wyłączenie wygasania klucza komputera Factory i regułę w panelu, która blokuje komputerowi Factory połączenia do Twoich urządzeń, robi Maestro Twoim kluczem; nazwa komputera i sieci trafia przy tym do publicznego rejestru certyfikatów. Twoje urządzenia byłyby w jednej sieci z komputerem Factory przez całą budowę, a reguła w panelu blokuje Factory połączenia do nich, co Factory sama sprawdza. W tym przejęciu podglądu i tak nie będzie: sposobu publikacji Twojej strony Factory nie przestawia, więc nie uruchamia jej wersji próbnej, a sieć nie miałaby czego pokazać.
+  - Rekomendacja: nie zakładać teraz prywatnej sieci i nie wklejać żadnego polecenia; wrócić do tego, gdy sposób publikacji strony da się przestawić.
+  - Pytanie: Czy zakładamy teraz prywatną sieć do podglądu strony w trakcie budowy? Odpowiedź do wklejenia: „Nie teraz, bez podglądu w trakcie budowy.”
 
 ## Wdrożenie projektu
 
@@ -56,6 +89,7 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 4af38cff-ce74-4acc-b085-6023a718a18b | 2026-12-01T15:51:30+00:00 | 126 | claude-opus-5-5 | 23 | 13644 | 598678 | 62337 | 70414 | 0.8914 | 120 | 5 | 0 | 0 | 0 | 27907 | 12 | 0 | high |
 | technologia | d48f6f27-a25a-43e9-85b2-2f374bdada8d | 2026-12-01T15:53:46+00:00 | 154 | claude-opus-5-5 | 43 | 15980 | 1513746 | 89220 | 99207 | 1.3363 | 143 | 11 | 0 | 0 | 0 | 29916 | 27 | 0 | high |
+| przygotowanie-posiedzenia | 4f8e6419-b5a9-41f5-a9f9-b848a462b5c0 | 2026-12-01T15:56:42+00:00 | 307 | claude-opus-5-5 | 62 | 33126 | 3097687 | 128067 | 138054 | 2.3068 | 288 | 18 | 0 | 0 | 0 | 30808 | 34 | 0 | high |
 
 ## Pierwszy kawałek
 
