@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261201-1715
 title: Przejście na produkcję
-status: preparing
+status: planned
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
@@ -74,6 +74,8 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: inne · krok: dostępy · pytanie: konta, logowania i zgody na wdrożenie: Opis: strona zostaje na GitHub Pages pod https://luke-maestro.github.io/pracownia-gliny/ (0 zł, bez nowych kont, logowań, sekretów i wysyłki danych); publikuje ją plik .github/workflows/strona.yml tylko po wysłaniu main; jednorazowe przełączenie źródła publikacji GitHub Pages na „GitHub Actions” robi Maestro kluczem właściciela (ważnym najwyżej 1 dzień) tuż przed „Wdrażamy”; sekcja ## Wdrożenie w CLAUDE.md z cofnięcie: brak (błędna wersja zostaje online do naprawy). Rekomendacja: zgoda na wszystkie sześć części, przełączenie przez Maestro. Pytanie: Czy zgadzasz się na tę publikację: ten sam publiczny adres, plik strona.yml, sekcja ## Wdrożenie jak wyżej, bez automatycznego cofnięcia, a ustawienie GitHub Pages przełącza Maestro tuż przed „Wdrażamy”? (odpowiedź człowieka: „Tak, zgadzam się na publikację przez Factory”) · rekomendacja: zgoda na wszystkie sześć części, przełączenie przez Maestro · wybór: rekomendacja · rozstrzygnął: człowiek · granica: brak wiersza tabeli granic w wiadomości Maestro
+- rodzaj: inne · krok: plan · pytanie: co starter przejscie-bezpieczenstwo uznaje za chronione dane przed publikacją (serwer.mjs podaje cały nieukryty katalog) i po niej (paczka z dwoma plikami) · rekomendacja: ścieżki ukryte (.git/config, .claude/settings.json, .autopilot-local/) dostają odmowę, a żadna pobrana odpowiedź nie ma wzoru sekretu, bez zakładania 404 dla CLAUDE.md przed publikacją · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: czy wersje akcji w strona.yml (checkout@v7, upload-pages-artifact@v5, deploy-pages@v5) są aktualne · rekomendacja: zostawić te wersje główne, potwierdzone odczytem najnowszych wydań 2026-12-01 (v7.0.1, v5.0.0, v5.0.1), bez configure-pages · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Interwencje
 
