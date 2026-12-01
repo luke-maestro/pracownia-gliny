@@ -97,16 +97,16 @@ Dodajemy do repozytorium strony testy dzisiejszego zachowania (osiem kroków sce
 
 #### Automated
 
-- [x] 1.1 Testy bez przeglądarki przechodzą
-- [x] 1.2 Pliki .md bez znaczników szablonu
-- [x] 1.3 Osiem kroków w przeglądarce przechodzi na telefonie i komputerze
-- [x] 1.4 Pliki strony bez zmian
-- [x] 1.5 Playwright przypięty na 1.65.0 z plikiem blokady
+- [x] 1.1 Testy bez przeglądarki przechodzą — f589529
+- [x] 1.2 Pliki .md bez znaczników szablonu — f589529
+- [x] 1.3 Osiem kroków w przeglądarce przechodzi na telefonie i komputerze — f589529
+- [x] 1.4 Pliki strony bez zmian — f589529
+- [x] 1.5 Playwright przypięty na 1.65.0 z plikiem blokady — f589529
 
 ### Phase 2: Opis uruchomienia i polecenia sprawdzające
 
 #### Automated
 
-- [ ] 2.1 README.md zaczyna się dzisiejszymi liniami
-- [ ] 2.2 CLAUDE.md ma nowe polecenia
-- [ ] 2.3 Pełny zestaw testów i zakres plików
+- [x] 2.1 README.md zaczyna się dzisiejszymi liniami
+- [x] 2.2 CLAUDE.md ma nowe polecenia
+- [x] 2.3 Pełny zestaw testów i zakres plików

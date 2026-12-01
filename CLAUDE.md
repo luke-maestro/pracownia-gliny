@@ -3,4 +3,12 @@ Gdy człowiek w rozmowie mówi „zrób zmianę”, „zrób <ID kawałka>”, �
 
 ## Verify
 
-`echo "Projekt nie ma jeszcze testów; dodaje je pierwszy kawałek roadmapy." >&2; exit 1`
+`npm ci && npm run test:pliki`
+
+## Testy w CI
+
+`npm run test:przegladarka`
+
+## Uruchomienie lokalne
+
+`npm start` — strona z plików repozytorium pod http://127.0.0.1:8080/ (inny port: zmienna PORT).
