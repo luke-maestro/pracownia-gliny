@@ -107,6 +107,6 @@ Dodajemy do repozytorium strony testy dzisiejszego zachowania (osiem kroków sce
 
 #### Automated
 
-- [x] 2.1 README.md zaczyna się dzisiejszymi liniami
-- [x] 2.2 CLAUDE.md ma nowe polecenia
-- [x] 2.3 Pełny zestaw testów i zakres plików
+- [x] 2.1 README.md zaczyna się dzisiejszymi liniami — 9ea4d41
+- [x] 2.2 CLAUDE.md ma nowe polecenia — 9ea4d41
+- [x] 2.3 Pełny zestaw testów i zakres plików — 9ea4d41
