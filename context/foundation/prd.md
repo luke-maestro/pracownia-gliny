@@ -57,6 +57,7 @@ See context/foundation/shape-notes.md, section ## Functional Requirements (FR-00
 - [new] Opis uruchomienia projektu w README.md (dopisany do dzisiejszego opisu, bez zmiany jego zdania).
 - [new] Testy dzisiejszego zachowania strony (kroki z ### Scenariusz pierwszej wersji).
 - [new] Skrypt testów i jego zależności.
+- [modified] FR-002 (prośba właściciela z wiadomości przejęcia, pozycja S-02 roadmapy): było — tabela trzech zajęć dla dorosłych; będzie — także piątkowe zajęcia dla dzieci 16:00–17:30 za 80 zł i informacja o karnecie na 4 zajęcia za 400 zł; podtytuł „dla dorosłych” do przejrzenia w tej zmianie.
 - [new] Pliki Factory: .factory-projekt, context/, mise.toml, .claude/ oraz linie dopisane na końcu CLAUDE.md i .gitignore.
 
 ## Constraints & Compatibility

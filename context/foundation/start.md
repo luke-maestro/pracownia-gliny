@@ -140,7 +140,7 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 - Publikacja po wysyłce startu: przebieg publikacji commita cd8688b nie udał się, bo dwa opisy Factory zawierały znaczniki szablonu Jekylla; strona pod publicznym adresem została w poprzedniej wersji (odpowiada, treść bez zmian). Sesja usunęła znaczniki z opisów (commit fix(start)); publikacja rusza ponownie z wysyłką tej listy.
 - Podgląd: brak, bo przejęcie bez przystosowania: sposób publikacji zostaje taki jak dziś, więc nie ma wersji próbnej do pokazania, a prywatnej sieci do podglądu nie zakładamy teraz (rekomendacja przyjęta w zgodzie przejęcia).
 - Czego nie będzie: wersji próbnej strony ani podglądu przed publikacją i sprawdzania przez Factory, czy publikacja się udała — każda scalona zmiana trafia na stronę od razu, tak jak dziś (nie do przystosowania: integracja).
-- Prośba z wiadomości przejęcia: dodać na stronie piątkowe zajęcia dla dzieci, 16:00–17:30, 80 zł, i informację o karnecie na 4 zajęcia za 400 zł.
+- Prośba z wiadomości przejęcia: dodać na stronie piątkowe zajęcia dla dzieci, 16:00–17:30, 80 zł, i informację o karnecie na 4 zajęcia za 400 zł. · w roadmapie S-02
 
 Żeby cała roadmapa poszła bez ciebie, przygotuj:
 
