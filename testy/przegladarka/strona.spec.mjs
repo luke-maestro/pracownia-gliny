@@ -14,10 +14,10 @@ test('krok 1: nagłówek, podtytuł i tytuł karty', async ({ page }) => {
   await expect(page, 'tytuł karty przeglądarki').toHaveTitle('Pracownia Gliny — zajęcia z ceramiki');
   const naglowek = page.locator('header');
   await expect(naglowek.getByRole('heading', { level: 1 }), 'nagłówek strony').toHaveText('Pracownia Gliny');
-  await expect(naglowek.getByText('Zajęcia z ceramiki dla dorosłych w małych grupach.', { exact: true }), 'podtytuł').toBeVisible();
+  await expect(naglowek.getByText('Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.', { exact: true }), 'podtytuł').toBeVisible();
 });
 
-test('krok 2: tabela zajęć z trzema wierszami', async ({ page }) => {
+test('krok 2: tabela zajęć z czterema wierszami i karnet', async ({ page }) => {
   await otworz(page);
   const sekcja = page.locator('section', { has: page.getByRole('heading', { name: 'Zajęcia', exact: true }) });
   const tabela = sekcja.locator('table');
@@ -26,6 +26,7 @@ test('krok 2: tabela zajęć z trzema wierszami', async ({ page }) => {
   const oczekiwane = [
     ['Wtorek', '18:00–20:00', 'Koło garncarskie — początkujący', '120 zł'],
     ['Czwartek', '18:00–20:00', 'Lepienie ręczne', '100 zł'],
+    ['Piątek', '16:00–17:30', 'Zajęcia dla dzieci', '80 zł'],
     ['Sobota', '10:00–13:00', 'Szkliwienie i wypał', '150 zł'],
   ];
   const wiersze = tabela.locator('tbody tr');
@@ -33,6 +34,8 @@ test('krok 2: tabela zajęć z trzema wierszami', async ({ page }) => {
   for (const [i, komorki] of oczekiwane.entries()) {
     await expect(wiersze.nth(i).locator('td'), `wiersz ${i + 1} tabeli zajęć`).toHaveText(komorki);
   }
+  const karnet = sekcja.locator('table ~ p').getByText('Karnet na 4 zajęcia: 400 zł.', { exact: true });
+  await expect(karnet, 'zdanie o karnecie pod tabelą').toBeVisible();
 });
 
 test('krok 3: zapisy telefoniczne w sekcji Kontakt', async ({ page }) => {
