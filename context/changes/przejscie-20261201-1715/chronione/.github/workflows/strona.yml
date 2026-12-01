@@ -1,0 +1,42 @@
+name: Strona
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v7
+      - name: Zebranie plików strony
+        run: mkdir _site && cp index.html styl.css _site/
+      - name: Paczka strony
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wdrożenie strony
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Sprawdzenie strony
+        run: curl -fsS --retry 5 https://luke-maestro.github.io/pracownia-gliny/

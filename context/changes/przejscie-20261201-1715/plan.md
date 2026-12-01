@@ -202,9 +202,9 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 #### Automated
 
-- [ ] 1.1 Plik ma jedyny wyzwalacz push na main, krok Wdrożenie strony z deploy-pages@v5 i żadnego secrets.
-- [ ] 1.2 Plik ma dokładnie zadania build i deploy
-- [ ] 1.3 Polecenie sprawdzające projektu przechodzi
+- [x] 1.1 Plik ma jedyny wyzwalacz push na main, krok Wdrożenie strony z deploy-pages@v5 i żadnego secrets.
+- [x] 1.2 Plik ma dokładnie zadania build i deploy
+- [x] 1.3 Polecenie sprawdzające projektu przechodzi
 
 ### Phase 2: Sprawdzenia na żywo kroków 1, 2 i 4
 
