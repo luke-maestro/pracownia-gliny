@@ -12,3 +12,18 @@ Gdy człowiek w rozmowie mówi „zrób zmianę”, „zrób <ID kawałka>”, �
 ## Uruchomienie lokalne
 
 `npm start` — strona z plików repozytorium pod http://127.0.0.1:8080/ (inny port: zmienna PORT).
+
+## Wdrożenie
+
+Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zmiany. Autopilot czyta te pola i uruchamia ich polecenia (kroki przygotowanie-wdrozenia i wynik-wdrozenia). Zmiana tej sekcji wymaga nowej zgody człowieka; krok agenta jej nie zmienia.
+
+- workflow: strona.yml
+- krok wdrożenia: Wdrożenie strony
+- narzędzia z sekretami: actions/deploy-pages
+- cofnięcie: brak
+- adres: https://luke-maestro.github.io/pracownia-gliny/
+- punkt zdrowia: https://luke-maestro.github.io/pracownia-gliny/
+- kopia: brak
+- przywrócenie: brak
+- przeniesienie: brak
+- porównanie: brak

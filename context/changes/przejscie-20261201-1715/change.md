@@ -71,6 +71,15 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) publikacja bez pełnej drogi — ryzyko wysokie idzie do ludzi; (b) osobna zmiana na każdy wynik — cztery wyniki dotyczą tego samego zakresu
 - Najbliżej konfliktu: brak, zmiana nie dodaje funkcji.
 
+## Pytania do człowieka
+
+- rodzaj: inne · krok: dostępy · pytanie: konta, logowania i zgody na wdrożenie: Opis: strona zostaje na GitHub Pages pod https://luke-maestro.github.io/pracownia-gliny/ (0 zł, bez nowych kont, logowań, sekretów i wysyłki danych); publikuje ją plik .github/workflows/strona.yml tylko po wysłaniu main; jednorazowe przełączenie źródła publikacji GitHub Pages na „GitHub Actions” robi Maestro kluczem właściciela (ważnym najwyżej 1 dzień) tuż przed „Wdrażamy”; sekcja ## Wdrożenie w CLAUDE.md z cofnięcie: brak (błędna wersja zostaje online do naprawy). Rekomendacja: zgoda na wszystkie sześć części, przełączenie przez Maestro. Pytanie: Czy zgadzasz się na tę publikację: ten sam publiczny adres, plik strona.yml, sekcja ## Wdrożenie jak wyżej, bez automatycznego cofnięcia, a ustawienie GitHub Pages przełącza Maestro tuż przed „Wdrażamy”? (odpowiedź człowieka: „Tak, zgadzam się na publikację przez Factory”) · rekomendacja: zgoda na wszystkie sześć części, przełączenie przez Maestro · wybór: rekomendacja · rozstrzygnął: człowiek · granica: brak wiersza tabeli granic w wiadomości Maestro
+
 ## Interwencje
 
 ## Wymaga Twojej decyzji
+
+## Zgody
+
+- czas: 2026-12-01 17:17 · kto: człowiek · zgoda: plik .github/workflows/strona.yml · czego dotyczy: publikacja strony na GitHub Pages tylko po wysłaniu main (przejscie-20261201-1715) · odpowiedź: „Tak, zgadzam się na publikację przez Factory”
+- czas: 2026-12-01 17:17 · kto: człowiek · zgoda: upublicznienie · czego dotyczy: publiczny adres https://luke-maestro.github.io/pracownia-gliny/ (przejscie-20261201-1715) · odpowiedź: „Tak, zgadzam się na publikację przez Factory”
