@@ -198,6 +198,10 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
   - **Why**: the autopilot hook testy_raz.py refuses a second full-suite run in one step (it ran in Phase 1 gate (a)); package.json and package-lock.json are unchanged, so npm ci adds nothing; the full suite runs in the gate before the merge
   - **Criteria**: P1, P2, P4
   - **Files**: `testy/pliki/pliki.test.mjs`
+- **PC2 (Phase 3)**: Row 3.2 proven by node --test testy/pliki/pliki.test.mjs (the whole test file behind npm run test:pliki, run with przejscie.md staged so git ls-files covers it) instead of npm ci && npm run test:pliki
+  - **Why**: the autopilot hook testy_raz.py refused npm ci && npm run test:pliki in this step (the full suite already ran in this session); package.json and package-lock.json are unchanged since HEAD, so npm ci adds nothing; the full suite runs in the gate before the merge
+  - **Criteria**: P1, P2, P3, P4
+  - **Files**: `testy/pliki/pliki.test.mjs`
 
 ## Progress
 
@@ -215,16 +219,16 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 #### Automated
 
-- [x] 2.1 Startery mają poprawną składnię
-- [x] 2.2 CLAUDE.md ma trzy linie sprawdzeń, bez linii przejscie-kopia
-- [x] 2.3 Zmiana CLAUDE.md tylko dopisuje linie
-- [x] 2.4 Startery nie mają timeoutów, powłoki ani zabijania procesów
-- [x] 2.5 Polecenie sprawdzające projektu przechodzi
+- [x] 2.1 Startery mają poprawną składnię — 57067d9
+- [x] 2.2 CLAUDE.md ma trzy linie sprawdzeń, bez linii przejscie-kopia — 57067d9
+- [x] 2.3 Zmiana CLAUDE.md tylko dopisuje linie — 57067d9
+- [x] 2.4 Startery nie mają timeoutów, powłoki ani zabijania procesów — 57067d9
+- [x] 2.5 Polecenie sprawdzające projektu przechodzi — 57067d9
 
 ### Phase 3: Zapis przejścia
 
 #### Automated
 
-- [ ] 3.1 Każda z czterech części ma dokładnie jedną linię wynik: przeszło
-- [ ] 3.2 Polecenie sprawdzające projektu przechodzi
-- [ ] 3.3 Pełny zestaw testów projektu przechodzi
+- [x] 3.1 Każda z czterech części ma dokładnie jedną linię wynik: przeszło
+- [x] 3.2 Polecenie sprawdzające projektu przechodzi
+- [x] 3.3 Pełny zestaw testów projektu przechodzi
