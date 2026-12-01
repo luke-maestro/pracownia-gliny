@@ -47,7 +47,7 @@ archived_at: null
 **Decyzje z góry.**
 - Treść nowych zajęć i karnetu: piątek, 16:00–17:30, zajęcia dla dzieci, 80 zł; karnet na 4 zajęcia za 400 zł. Źródło: człowiek — wiadomość przejęcia: „Chcę dodać na stronie piątkowe zajęcia dla dzieci, 16:00–17:30, 80 zł, i informację o karnecie na 4 zajęcia za 400 zł.”
 - Nazwa zajęć w tabeli „Zajęcia dla dzieci”, a karnet jako jedno zdanie „Karnet na 4 zajęcia: 400 zł.” w akapicie pod tabelą. Źródło: agent — ta intencja (najmniejszy zapis słów właściciela).
-- Podtytuł „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.” Źródło: agent — ta intencja, roadmapa S-02 (przegląd podtytułu); czeka na akceptację właściciela.
+- Podtytuł „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.” Źródło: człowiek — akceptacja opisu zmiany: „Tak, buduj według opisu”.
 - Bez zmian w sposobie publikacji. Źródło: człowiek — context/foundation/start.md, ## Akceptacja: „Tak, bez zmian w projekcie”.
 
 **Kryteria akceptacji.**
@@ -84,16 +84,4 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: inne · krok: intent · pytanie: Karnet 4 zajęć za 400 zł kosztuje więcej niż 4 pojedyncze zajęcia dla dzieci (4 × 80 zł = 320 zł): pomyłka czy karnet na inne zajęcia? · rekomendacja: strona pokazuje karnet dokładnie słowami właściciela („Karnet na 4 zajęcia: 400 zł.”), bez przypisania do konkretnych zajęć; właściciel potwierdza albo poprawia cenę w akceptacji opisu · wybór: rekomendacja · rozstrzygnął: agent
-
-## Wymaga Twojej decyzji
-
-- **Karnet na 4 zajęcia za 400 zł jest droższy niż 4 piątkowe zajęcia dla dzieci (4 × 80 zł = 320 zł), a nie wiadomo, na które zajęcia jest karnet**
-  - Opis: odwiedzający zobaczy pod tabelą „Karnet na 4 zajęcia: 400 zł.”; rodzic, który przeliczy cenę, może uznać karnet za pomyłkę, jeśli jest on na zajęcia dla dzieci.
-  - Rekomendacja: zdanie „Karnet na 4 zajęcia: 400 zł.” dokładnie tak, jak napisał właściciel — to jego cena; jeśli karnet dotyczy konkretnych zajęć albo cena jest inna, właściciel poda poprawkę.
-  - Pytanie: czy karnet ma być na stronie jako „Karnet na 4 zajęcia: 400 zł.”?
-  - Odpowiedź do zatwierdzenia: „tak” przyjmuje rekomendację; inna cena albo nazwa zajęć karnetu zmienia zdanie
-- **Podtytuł strony mówi dziś „dla dorosłych”, a właściciel nie napisał, jak ma brzmieć po dodaniu zajęć dla dzieci**
-  - Opis: bez zmiany nagłówek strony mówiłby „Zajęcia z ceramiki dla dorosłych w małych grupach.”, a kawałek niżej odwiedzający widziałby zajęcia dla dzieci.
-  - Rekomendacja: „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.” — najmniejsza zmiana, która zgadza się z nową ofertą.
-  - Pytanie: czy podtytuł ma brzmieć „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.”?
-  - Odpowiedź do zatwierdzenia: „tak” przyjmuje rekomendację; „bez zmian” zostawia dzisiejszy podtytuł
+- rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany zajecia-dla-dzieci-i-karnet: Opis: opis zmiany S-02 (podtytuł „Zajęcia z ceramiki dla dorosłych i dzieci w małych grupach.”, wiersz Piątek 16:00–17:30 Zajęcia dla dzieci 80 zł, zdanie „Karnet na 4 zajęcia: 400 zł.”, zmiana kroków 1 i 2 oraz FR-001 i FR-002 w PRD); karnet droższy niż 4 × 80 zł i nieznane zajęcia karnetu; podtytuł „dla dorosłych”. Rekomendacja: karnet słowami właściciela, nowy podtytuł, budowa według opisu. Pytanie: Czy akceptujesz ten opis z karnetem „Karnet na 4 zajęcia: 400 zł.” i nowym podtytułem? (odpowiedź człowieka: „Tak, buduj według opisu”) · rekomendacja: akceptacja z karnetem „Karnet na 4 zajęcia: 400 zł.” i nowym podtytułem · wybór: rekomendacja · rozstrzygnął: człowiek · granica: brak wiersza tabeli granic w wiadomości Maestro
