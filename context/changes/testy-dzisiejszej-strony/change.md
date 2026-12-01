@@ -116,3 +116,7 @@ archived_at: null
 
 - rodzaj: inne · krok: intent · pytanie: Jak testy łączą się z przeglądarką w kontenerze bez roota i jak kontener widzi stronę z plików repozytorium · rekomendacja: cały zestaw testów w przeglądarce biegnie w kontenerze z obrazu mcr.microsoft.com/playwright:v1.65.0-noble z zamontowanym repozytorium; serwer plików i przeglądarka są w tym samym kontenerze na 127.0.0.1, bez sieci do komputera · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: intent · pytanie: Czy sprawdzenie kroku 5 rozróżnia coś na ekranie komputera, gdzie krótka strona mieści obie sekcje bez przewijania · rekomendacja: test sprawdza oprócz widoczności nagłówka, że sekcja jest celem adresu (selektor :target), więc usunięte albo zmienione id daje czerwony test także na komputerze · wybór: rekomendacja · rozstrzygnął: agent
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-01 16:26 · krok: implement · powód: odmowa uprawnień: Bash: printf '{%% raw %%}\n' >> README.md && npm run test:pliki > /tmp/b3.log 2>&1; echo pliki=$?; grep -E '^✖' /tmp/b3.log | head -2; git checkout -- README.md && git status --porcelain README.md && echo restored; rm -rf test-results · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
