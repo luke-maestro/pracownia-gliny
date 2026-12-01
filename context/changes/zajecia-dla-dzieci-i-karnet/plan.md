@@ -60,7 +60,7 @@ Strona pokazuje zajęcia dla dzieci, karnet i nowy podtytuł; testy kroków 1 i 
 
 #### Automated
 
-- [x] 1.1 Kroki 1 i 2 przechodzą na telefonie i komputerze
-- [x] 1.2 Wartości testów kroków 1 i 2 zgodne z PRD
-- [x] 1.3 styl.css bez zmian, kroki 3–8 przechodzą
-- [x] 1.4 Pełny zestaw testów i zakres plików
+- [x] 1.1 Kroki 1 i 2 przechodzą na telefonie i komputerze — 927e1a6
+- [x] 1.2 Wartości testów kroków 1 i 2 zgodne z PRD — 927e1a6
+- [x] 1.3 styl.css bez zmian, kroki 3–8 przechodzą — 927e1a6
+- [x] 1.4 Pełny zestaw testów i zakres plików — 927e1a6
