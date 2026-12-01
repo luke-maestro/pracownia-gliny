@@ -78,7 +78,7 @@ Przygotowanie `strona.yml`, który publikuje tylko `index.html` i `styl.css`, ty
 
 **Intent**: Plik publikacji według `context/foundation/infrastructure.md` (`## Getting Started`, punkt 1), który autopilot po przeglądzie kodu wpisze do `.github/workflows/strona.yml`.
 
-**Contract**: `on: push: branches: [main]` i żaden inny wyzwalacz; `concurrency` z grupą `pages` bez przerywania; zadanie `build` (`actions/checkout@v7`, krok `mkdir _site && cp index.html styl.css _site/`, `actions/upload-pages-artifact@v5` z `path: _site`); zadanie `deploy` z `needs: build`, `permissions` `pages: write`, `id-token: write`, `contents: read`, środowiskiem `github-pages` z adresem z wyjścia `page_url` kroku `deployment`, krokiem o nazwie dokładnie `Wdrożenie strony` (`actions/deploy-pages@v5`, `id: deployment`) i po nim krokiem `curl -fsS --retry 5 https://luke-maestro.github.io/pracownia-gliny/`. Bez `secrets.`, bez `workflow_dispatch`, bez `actions/jekyll-build-pages` i bez Node.
+**Contract**: `on: push: branches: [main]` i żaden inny wyzwalacz; `permissions: contents: read` na poziomie workflow, żeby zadanie `build` miało najmniejsze uprawnienia tokenu (GitHub Docs, „Controlling permissions for GITHUB_TOKEN”; poprawka z `reviews/plan-review.md` F3); `concurrency` z grupą `pages` bez przerywania; zadanie `build` (`actions/checkout@v7`, krok `mkdir _site && cp index.html styl.css _site/`, `actions/upload-pages-artifact@v5` z `path: _site`); zadanie `deploy` z `needs: build`, `permissions` `pages: write`, `id-token: write`, `contents: read`, środowiskiem `github-pages` z adresem z wyjścia `page_url` kroku `deployment`, krokiem o nazwie dokładnie `Wdrożenie strony` (`actions/deploy-pages@v5`, `id: deployment`) i po nim krokiem `curl -fsS --retry 5 https://luke-maestro.github.io/pracownia-gliny/`. Bez `secrets.`, bez `workflow_dispatch`, bez `actions/jekyll-build-pages` i bez Node.
 
 ### Success Criteria:
 
@@ -130,7 +130,7 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 **Intent**: Sprawdza stan końcowy kroku 4: rejestr ograniczeń nie ma obowiązującego wpisu z `- Termin: przed produkcją` bez decyzji właściciela.
 
-**Contract**: czyta `context/foundation/limitations.md` od pliku startera (w obu miejscach, bo rejestr nie jest publikowany; po publikacji niczego nie pobiera i ma `uslugi: []`), dzieli go na wpisy po nagłówkach `## D-`, a wpis z linią `- Termin: przed produkcją` liczy jako otwarty. `przeszło`, gdy otwartych jest 0; inaczej `nie przeszło` z numerami wpisów w `powod`. `stan_koncowy` dosłownie z podpunktu kroku 4; `dowod`: liczba wpisów rejestru i liczba otwartych.
+**Contract**: czyta `context/foundation/limitations.md` od pliku startera (w obu miejscach, bo rejestr nie jest publikowany; po publikacji niczego nie pobiera i ma `uslugi: []`), dzieli go na wpisy po nagłówkach `## D-` (z pominięciem bloków kodu w płotkach) i liczy wpis jako otwarty tylko, gdy jego pierwsza linia `- Status:` nie zaczyna się od `nieaktualne`, a jedna z linii `- Termin:` ma wartość dokładnie `przed produkcją` — jak `before_production` w `<factory>/scripts/autopilot.py:6469-6482` (poprawka z `reviews/plan-review.md` F1). `przeszło`, gdy otwartych jest 0; inaczej `nie przeszło` z numerami wpisów w `powod`. `stan_koncowy` dosłownie z podpunktu kroku 4; `dowod`: liczba wpisów rejestru i liczba otwartych.
 
 #### 5. Linie sprawdzeń w CLAUDE.md
 
