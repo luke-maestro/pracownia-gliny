@@ -13,6 +13,12 @@ Gdy człowiek w rozmowie mówi „zrób zmianę”, „zrób <ID kawałka>”, �
 
 `npm start` — strona z plików repozytorium pod http://127.0.0.1:8080/ (inny port: zmienna PORT).
 
+## Sprawdzenie na żywo
+
+- przejscie-bezpieczenstwo: `node sprawdzenia/przejscie-bezpieczenstwo.mjs`
+- przejscie-dane: `node sprawdzenia/przejscie-dane.mjs`
+- przejscie-odlozone: `node sprawdzenia/przejscie-odlozone.mjs`
+
 ## Wdrożenie
 
 Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zmiany. Autopilot czyta te pola i uruchamia ich polecenia (kroki przygotowanie-wdrozenia i wynik-wdrozenia). Zmiana tej sekcji wymaga nowej zgody człowieka; krok agenta jej nie zmienia.

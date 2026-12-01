@@ -194,6 +194,11 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 2)**: Row 2.5 proven by node --test testy/pliki/pliki.test.mjs (the whole test file behind npm run test:pliki) instead of npm ci && npm run test:pliki
+  - **Why**: the autopilot hook testy_raz.py refuses a second full-suite run in one step (it ran in Phase 1 gate (a)); package.json and package-lock.json are unchanged, so npm ci adds nothing; the full suite runs in the gate before the merge
+  - **Criteria**: P1, P2, P4
+  - **Files**: `testy/pliki/pliki.test.mjs`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -202,19 +207,19 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 #### Automated
 
-- [x] 1.1 Plik ma jedyny wyzwalacz push na main, krok Wdrożenie strony z deploy-pages@v5 i żadnego secrets.
-- [x] 1.2 Plik ma dokładnie zadania build i deploy
-- [x] 1.3 Polecenie sprawdzające projektu przechodzi
+- [x] 1.1 Plik ma jedyny wyzwalacz push na main, krok Wdrożenie strony z deploy-pages@v5 i żadnego secrets. — 18a0381
+- [x] 1.2 Plik ma dokładnie zadania build i deploy — 18a0381
+- [x] 1.3 Polecenie sprawdzające projektu przechodzi — 18a0381
 
 ### Phase 2: Sprawdzenia na żywo kroków 1, 2 i 4
 
 #### Automated
 
-- [ ] 2.1 Startery mają poprawną składnię
-- [ ] 2.2 CLAUDE.md ma trzy linie sprawdzeń, bez linii przejscie-kopia
-- [ ] 2.3 Zmiana CLAUDE.md tylko dopisuje linie
-- [ ] 2.4 Startery nie mają timeoutów, powłoki ani zabijania procesów
-- [ ] 2.5 Polecenie sprawdzające projektu przechodzi
+- [x] 2.1 Startery mają poprawną składnię
+- [x] 2.2 CLAUDE.md ma trzy linie sprawdzeń, bez linii przejscie-kopia
+- [x] 2.3 Zmiana CLAUDE.md tylko dopisuje linie
+- [x] 2.4 Startery nie mają timeoutów, powłoki ani zabijania procesów
+- [x] 2.5 Polecenie sprawdzające projektu przechodzi
 
 ### Phase 3: Zapis przejścia
 
