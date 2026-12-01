@@ -152,3 +152,9 @@ Wiadomość do wklejenia: zrób S-01
 
 - zbędne pytania: 0
 - niepełne pytania: 0
+
+## Posiedzenie dostępów
+
+- czas: 2026-12-01 16:16
+- zakres: cała roadmapa
+- działania: brak — każda pozycja roadmapy ma „Potrzebuje: nic”, aplikacja nie ma context/foundation/infrastructure.md, prywatny podgląd odłożony (lista końcowa), a publikacja GitHub Pages idzie z ustawienia repozytorium bez pliku workflow, więc bez sekcji ## Wdrożenie i bez zgody na nią
