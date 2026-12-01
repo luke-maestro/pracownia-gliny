@@ -27,6 +27,11 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 - rodzaj: inne · krok: szkielet · pytanie: Czy dodać workflow publikacji, dane testowe i sekcję ## Uruchomienie lokalne w CLAUDE.md? · rekomendacja: nie; akceptacja to przejęcie bez przystosowania (nie do przystosowania: integracja), więc publikacja zostaje jak dziś, a podglądu nie ma (D-002); powód zapisany w context/foundation/health-check.md · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: roadmapa · pytanie: Ile pozycji ma roadmapa przejęcia, skoro pliki Factory już są w repo, a context/foundation/infrastructure.md nie ma? · rekomendacja: jeden kawałek testy-dzisiejszej-strony (testy ośmiu kroków scenariusza na telefonie i komputerze, skrypt testów z plikiem blokady, opis uruchomienia na końcu README.md, polecenie testów w ## Verify), bez fundamentów, bez pozycji wdrożenia i bez zmiany z prośby właściciela, bo między tymi rzeczami nie ma punktu, w którym budowa musi się zatrzymać · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: Co zrobić z D-001 (GitHub Pages przetwarza repozytorium Jekyllem), skoro opisy w limitations.md i stack-assessment.md zawierają znaczniki szablonu, które mogą przerwać publikację po wysyłce na main? · rekomendacja: wpisać w Prerequisites S-01 warunek przed wysyłką na main (pliki Factory bez znaczników szablonu, publikacja po wysyłce sprawdzona), bez nowego kawałka i bez nowego pliku w repo; D-001 zostaje w rejestrze z dopiskiem o znalezionych plikach · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: Jaki zakres repozytorium przejrzeć przy planie testów (skan gorących katalogów) i czy go potwierdzić? · rekomendacja: całe repozytorium bez wyboru gorących katalogów, bo strona to tylko index.html i styl.css w katalogu głównym, a reszta to pliki Factory; zakres potwierdzony bez rozmowy · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: plan-testow · pytanie: Które ryzyka mają chronić testy (wywiad Phase 2)? · rekomendacja: siedem ryzyk z PRD, roadmapy i rejestru ograniczeń bez wywiadu: treść tabeli, kontaktu i nagłówka; publikacja przerwana przez znaczniki szablonu po wysyłce plików Factory (D-001); testy zielone na innej stronie niż ta z repozytorium; tabela poza ekranem telefonu; linki #zajecia i #kontakt; formularz albo pole danych na stronie tylko do odczytu; kolory i kolumna treści · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: plan-testow · pytanie: Czy przyjąć szkic planu testów (Accept w Phase 3) z jednym kawałkiem S-01 chroniącym ryzyka #1–#7? · rekomendacja: tak; roadmapa ma jeden kawałek, który dodaje wszystkie testy i pierwszy wysyła pliki Factory na gałąź publikacji · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: W jakich przeglądarkach testy sprawdzają stronę, skoro PRD nazywa tylko ekrany telefonu i komputera? · rekomendacja: tylko Chromium z obrazu przeglądarki, który już jest na komputerze; strona to sam HTML i CSS bez skryptów, więc inne silniki dają słaby sygnał przy podwójnym czasie testów · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: Jak zapisać w ## Programy kroków bibliotekę testów Playwright, której nie ma jeszcze w repozytorium, bo instaluje ją dopiero kawałek S-01? · rekomendacja: sprawdzić bez instalacji, że npm w tej sesji znajduje @playwright/test 1.65.0 w rejestrze pakietów, a obraz przeglądarek uruchomić w Dockerze; biblioteka to zależność, którą krok kawałka instaluje npm-em zgodnie z zakresem zatwierdzonym w pytaniu przejęcia · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -88,6 +93,19 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 
 - czas: 2026-12-01 16:03 · kto: człowiek · akceptacja: przejęcie bez przystosowania · odpowiedź: „Tak, bez zmian w projekcie”
 
+## Programy kroków
+
+- `echo "Projekt nie ma jeszcze testów; dodaje je pierwszy kawałek roadmapy." >&2; exit 1`, `echo "Projekt nie ma jeszcze testów; dodaje je pierwszy kawałek roadmapy." >&2; exit 1`, nie działa: kod 1 z komunikatem „Projekt nie ma jeszcze testów; dodaje je pierwszy kawałek roadmapy.” (zamierzony, projekt nie ma jeszcze testów)
+- git, `git --version`, działa (git version 2.53.0)
+- python3, `python3 --version`, działa (Python 3.14.4)
+- gitleaks, `gitleaks version`, działa (8.30.1)
+- mise, `mise --version`, działa (2026.11.4)
+- node, `node --version` w katalogu projektu, działa (v26.14.0 z mise.toml)
+- npm, `npm --version` w katalogu projektu, działa (11.21.3)
+- docker, `docker info --format '…ServerVersion… …SecurityOptions…'`, działa (serwer 29.10.1, tryb rootless)
+- obraz przeglądarek testów, `docker run --rm --network none mcr.microsoft.com/playwright@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d bash -c 'node --version; ls /ms-playwright'`, działa (Node v26.13.0, chromium-1254, firefox-1572, webkit-2388)
+- @playwright/test 1.65.0, `npm view @playwright/test@1.65.0 version` w katalogu projektu, działa (rejestr zwraca 1.65.0; bibliotekę instaluje krok kawałka S-01 przez npm)
+
 ## Zatrzymania autopilota
 
 - czas: 2026-12-01 16:02 · krok: akceptacja · powód: czeka na pytanie przejęcia: zacommitowany context/foundation/start.md nie ma w ## Akceptacja linii z kto: człowiek i akceptacja: przejęcie zapisanej po pytaniu o stan z commita ca6b0e84fe20. Zadaj człowiekowi pytanie przejęcia według sekcji „Pytanie przejęcia” w /usr/local/lib/factory/docs/start-pr… · zrobiono: — · skutek: —
@@ -101,6 +119,7 @@ Repozytorium: https://github.com/luke-maestro/pracownia-gliny
 | przygotowanie-posiedzenia | 4f8e6419-b5a9-41f5-a9f9-b848a462b5c0 | 2026-12-01T15:56:42+00:00 | 307 | claude-opus-5-5 | 62 | 33126 | 3097687 | 128067 | 138054 | 2.3068 | 288 | 18 | 0 | 0 | 0 | 30808 | 34 | 0 | high |
 | szkielet | 957f61ab-8cd3-4cce-8686-c264ee411df7 | 2026-12-01T16:03:48+00:00 | 55 | claude-opus-5-5 | 17 | 5723 | 360296 | 46093 | 56079 | 0.5553 | 50 | 4 | 0 | 0 | 0 | 28615 | 10 | 0 | high |
 | roadmapa | 86f798fa-7d08-4ed7-a396-e51fdd1e4c0d | 2026-12-01T16:04:55+00:00 | 102 | claude-opus-5-5 | 17 | 11053 | 425989 | 60306 | 70292 | 0.7888 | 98 | 3 | 0 | 0 | 0 | 31153 | 10 | 0 | high |
+| plan-testow | 87fa8714-50f9-4f85-833f-cd36faf95850 | 2026-12-01T16:06:46+00:00 | 152 | claude-opus-5-5 | 30 | 15222 | 946522 | 72020 | 82007 | 1.0700 | 142 | 11 | 0 | 0 | 0 | 27250 | 19 | 0 | high |
 
 ## Pierwszy kawałek
 
