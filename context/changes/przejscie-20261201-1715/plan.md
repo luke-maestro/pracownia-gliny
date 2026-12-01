@@ -229,6 +229,6 @@ Trzy startery i ich linie w `CLAUDE.md`, żeby autopilot mógł sprawdzić kroki
 
 #### Automated
 
-- [x] 3.1 Każda z czterech części ma dokładnie jedną linię wynik: przeszło
-- [x] 3.2 Polecenie sprawdzające projektu przechodzi
-- [x] 3.3 Pełny zestaw testów projektu przechodzi
+- [x] 3.1 Każda z czterech części ma dokładnie jedną linię wynik: przeszło — 8f5cf2c
+- [x] 3.2 Polecenie sprawdzające projektu przechodzi — 8f5cf2c
+- [x] 3.3 Pełny zestaw testów projektu przechodzi — 8f5cf2c
