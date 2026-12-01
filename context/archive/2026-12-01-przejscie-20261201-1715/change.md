@@ -1,10 +1,10 @@
 ---
 change_id: przejscie-20261201-1715
 title: Przejście na produkcję
-status: impl_reviewed
+status: archived
 created: 2026-12-01
 updated: 2026-12-01
-archived_at: null
+archived_at: 2026-12-01T17:57:11Z
 ---
 
 ## Notes
